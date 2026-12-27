@@ -4,7 +4,7 @@ A small, runnable tour of Spark Declarative Pipelines (SDP) on a laptop. The pip
 history** as it "arrives" in batches, splits good rows from bad, and builds summary tables, all with
 `pyspark[pipelines]` and no cluster.
 
-The walkthrough is in [BLOG_DRAFT.md](BLOG_DRAFT.md).
+This repository accompanies a blog post that walks through the pipeline step by step.
 
 ## Prerequisites
 
