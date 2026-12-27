@@ -1,0 +1,5 @@
+name: broken
+storage: file://__ROOT__/checkpoints_broken
+libraries:
+  - glob:
+      include: transformations/**
