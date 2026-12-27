@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    { "id": "batch", "type": "pickString", "description": "Which batch lands?", "options": ["1","2","3","4"] }
+  ],
+  "tasks": [
+    { "label": "SDP: dry-run",  "type": "shell", "command": "./sdp.sh dry-run", "group": "build", "presentation": { "panel": "dedicated", "clear": true } },
+    { "label": "SDP: run",      "type": "shell", "command": "./sdp.sh run",     "group": { "kind": "build", "isDefault": true }, "presentation": { "panel": "dedicated", "clear": true } },
+    { "label": "SDP: run --full-refresh-all", "type": "shell", "command": "./sdp.sh run --full-refresh-all", "presentation": { "panel": "dedicated", "clear": true } },
+    { "label": "Data: land batch", "type": "shell", "command": "tools/drop_batch.sh ${input:batch}", "presentation": { "panel": "shared", "clear": true } },
+    { "label": "SQL: run selection", "type": "shell", "command": "./sql.sh \"${selectedText}\"", "presentation": { "panel": "dedicated", "clear": true } },
+    { "label": "Land batch + run", "dependsOrder": "sequence", "dependsOn": ["Data: land batch", "SDP: run"] }
+  ]
+}
