@@ -1,0 +1,8 @@
+name: spark_pulse
+storage: file://__ROOT__/checkpoints__SUF__
+database: pulse
+libraries:
+  - glob:
+      include: transformations/**
+configuration:
+  spark.pulse.data_dir: __ROOT__/landing__SUF__
